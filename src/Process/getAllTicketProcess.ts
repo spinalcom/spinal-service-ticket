@@ -23,9 +23,18 @@
  */
 
 import type { SpinalContext, SpinalNode } from 'spinal-model-graph';
+import { SPINAL_TICKET_SERVICE_PROCESS_RELATION_NAME } from '../Constants';
 
-export function getAllTicketProcess(
+/**
+ * Only the children linked by the process relation: any other node added to
+ * the ticket context (e.g. a BmsNetwork) is not a process.
+ * SpinalContext.getChildrenInContext() takes no relation filter, hence getChildren().
+ */
+export async function getAllTicketProcess(
   contextNodeTicket: SpinalContext
 ): Promise<SpinalNode[]> {
-  return contextNodeTicket.getChildrenInContext(contextNodeTicket);
+  const children = await contextNodeTicket.getChildren(
+    SPINAL_TICKET_SERVICE_PROCESS_RELATION_NAME
+  );
+  return children.filter((node) => node.belongsToContext(contextNodeTicket));
 }
