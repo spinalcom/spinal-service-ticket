@@ -23,12 +23,15 @@
  */
 import type { SpinalContext, SpinalNode } from 'spinal-model-graph';
 import type { TicketStepNode } from '../interfaces/ITicketStepNode';
+import { SPINAL_TICKET_SERVICE_STEP_RELATION_NAME } from '../Constants';
 
+/** Only the children linked by the step relation. */
 export function getStepNodesFromProcess(
   processNode: SpinalNode,
   contextNodeTicket: SpinalContext
 ): Promise<TicketStepNode[]> {
-  return processNode.getChildrenInContext(contextNodeTicket) as Promise<
-    TicketStepNode[]
-  >;
+  return processNode.getChildrenInContext(
+    contextNodeTicket,
+    SPINAL_TICKET_SERVICE_STEP_RELATION_NAME
+  ) as Promise<TicketStepNode[]>;
 }
