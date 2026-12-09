@@ -23,7 +23,7 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getTicketContextId = void 0;
+exports.getTicketContextId = getTicketContextId;
 const GraphService_1 = require("../GraphService");
 const Constants_1 = require("../Constants");
 function getTicketContextId(ticketNode) {
@@ -36,5 +36,4 @@ function getTicketContextId(ticketNode) {
         });
     }
 }
-exports.getTicketContextId = getTicketContextId;
 //# sourceMappingURL=getTicketContextId.js.map

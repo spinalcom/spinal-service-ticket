@@ -22,31 +22,19 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getNodeFromTicket = void 0;
-const Constants_1 = require("../Constants");
-function getNodeFromTicket(ticketNode) {
-    return __awaiter(this, void 0, void 0, function* () {
-        const parentNodes = yield ticketNode.getParents([
-            Constants_1.ALARM_RELATION_NAME,
-            Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME,
-        ]);
-        for (const parent of parentNodes) {
-            if (![Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE, 'analyticOutputs'].includes(parent.info.type.get())) {
-                return parent;
-            }
-        }
-        return undefined;
-    });
-}
 exports.getNodeFromTicket = getNodeFromTicket;
+const Constants_1 = require("../Constants");
+async function getNodeFromTicket(ticketNode) {
+    const parentNodes = await ticketNode.getParents([
+        Constants_1.ALARM_RELATION_NAME,
+        Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME,
+    ]);
+    for (const parent of parentNodes) {
+        if (![Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE, 'analyticOutputs'].includes(parent.info.type.get())) {
+            return parent;
+        }
+    }
+    return undefined;
+}
 //# sourceMappingURL=getNodeFromTicket.js.map

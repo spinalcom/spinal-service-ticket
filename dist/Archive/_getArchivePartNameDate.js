@@ -23,12 +23,11 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports._getArchivePartNameDate = void 0;
+exports._getArchivePartNameDate = _getArchivePartNameDate;
 const moment = require("moment");
 function _getArchivePartNameDate(start, end) {
     const s = moment(start).format();
     const e = moment(end).format();
     return `${s} - ${e}`;
 }
-exports._getArchivePartNameDate = _getArchivePartNameDate;
 //# sourceMappingURL=_getArchivePartNameDate.js.map

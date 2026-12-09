@@ -23,10 +23,9 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports._modifyTicketStepId = void 0;
+exports._modifyTicketStepId = _modifyTicketStepId;
 const updateTicketAttributes_1 = require("./updateTicketAttributes");
 function _modifyTicketStepId(ticketNode, stepId) {
     return (0, updateTicketAttributes_1.updateTicketAttributes)(ticketNode, { stepId });
 }
-exports._modifyTicketStepId = _modifyTicketStepId;
 //# sourceMappingURL=_modifyTicketStepId.js.map

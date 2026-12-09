@@ -22,7 +22,7 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 
-import * as moment from 'moment';
+import moment = require('moment');
 import { SpinalNode } from 'spinal-model-graph';
 import { _getAchivePartsFromArchive } from './_getAchivePartsFromArchive';
 import { _getArchive } from './_getArchive';

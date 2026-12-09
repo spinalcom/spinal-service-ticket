@@ -22,28 +22,16 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getSuperiorsStepNodes = void 0;
+exports.getSuperiorsStepNodes = getSuperiorsStepNodes;
 const getStepNodesFromProcess_1 = require("./getStepNodesFromProcess");
-function getSuperiorsStepNodes(contextNodeTicket, processNode, stepOrder, equals = false) {
-    return __awaiter(this, void 0, void 0, function* () {
-        const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
-        return steps.filter((step) => {
-            const order = step.info.order.get();
-            if (equals && order === stepOrder)
-                return true;
-            return order > stepOrder;
-        });
+async function getSuperiorsStepNodes(contextNodeTicket, processNode, stepOrder, equals = false) {
+    const steps = await (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+    return steps.filter((step) => {
+        const order = step.info.order.get();
+        if (equals && order === stepOrder)
+            return true;
+        return order > stepOrder;
     });
 }
-exports.getSuperiorsStepNodes = getSuperiorsStepNodes;
 //# sourceMappingURL=getSuperiorsStepNodes.js.map

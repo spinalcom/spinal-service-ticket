@@ -23,10 +23,9 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getTicketsFromStep = void 0;
+exports.getTicketsFromStep = getTicketsFromStep;
 const Constants_1 = require("../Constants");
 function getTicketsFromStep(stepNode) {
     return stepNode.getChildren([Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME]);
 }
-exports.getTicketsFromStep = getTicketsFromStep;
 //# sourceMappingURL=getTicketsFromStep.js.map

@@ -23,7 +23,7 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.createTicketLog = void 0;
+exports.createTicketLog = createTicketLog;
 const spinal_model_graph_1 = require("spinal-model-graph");
 const spinal_models_ticket_1 = require("spinal-models-ticket");
 const old_constants_1 = require("../old_constants");
@@ -31,5 +31,4 @@ function createTicketLog(info) {
     const logNode = new spinal_model_graph_1.SpinalNode('log', old_constants_1.SERVICE_LOG_TYPE, new spinal_models_ticket_1.SpinalLogTicket(info));
     return logNode;
 }
-exports.createTicketLog = createTicketLog;
 //# sourceMappingURL=createTicketLog.js.map

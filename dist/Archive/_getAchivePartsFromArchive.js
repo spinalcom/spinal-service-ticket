@@ -23,10 +23,9 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports._getAchivePartsFromArchive = void 0;
+exports._getAchivePartsFromArchive = _getAchivePartsFromArchive;
 const Constants_1 = require("../Constants");
 function _getAchivePartsFromArchive(archive) {
     return (archive.getChildren(Constants_1.ARCHIVE_TICKET_RELATIONS));
 }
-exports._getAchivePartsFromArchive = _getAchivePartsFromArchive;
 //# sourceMappingURL=_getAchivePartsFromArchive.js.map

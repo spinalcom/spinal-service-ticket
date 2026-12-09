@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports._createStepNode = void 0;
+exports._createStepNode = _createStepNode;
 const spinal_model_graph_1 = require("spinal-model-graph");
 const Constants_1 = require("../Constants");
 function _createStepNode(name, color, order) {
@@ -9,5 +9,4 @@ function _createStepNode(name, color, order) {
     node.info.add_attr('order', order);
     return node;
 }
-exports._createStepNode = _createStepNode;
 //# sourceMappingURL=_createStepNode.js.map

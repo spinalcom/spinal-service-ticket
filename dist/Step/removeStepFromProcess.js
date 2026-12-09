@@ -22,27 +22,15 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.removeStepFromProcess = void 0;
-const getSuperiorsStepNodes_1 = require("./getSuperiorsStepNodes");
-function removeStepFromProcess(processNode, contextNodeTicket, stepNode) {
-    return __awaiter(this, void 0, void 0, function* () {
-        const steps = yield (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)(contextNodeTicket, processNode, stepNode.info.order.get(), true);
-        yield stepNode.removeFromGraph();
-        for (const step of steps) {
-            step.info.order.set(step.info.order.get() - 1);
-        }
-        return stepNode;
-    });
-}
 exports.removeStepFromProcess = removeStepFromProcess;
+const getSuperiorsStepNodes_1 = require("./getSuperiorsStepNodes");
+async function removeStepFromProcess(processNode, contextNodeTicket, stepNode) {
+    const steps = await (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)(contextNodeTicket, processNode, stepNode.info.order.get(), true);
+    await stepNode.removeFromGraph();
+    for (const step of steps) {
+        step.info.order.set(step.info.order.get() - 1);
+    }
+    return stepNode;
+}
 //# sourceMappingURL=removeStepFromProcess.js.map

@@ -23,7 +23,7 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateTicketAttributes = void 0;
+exports.updateTicketAttributes = updateTicketAttributes;
 const spinal_env_viewer_plugin_documentation_service_1 = require("spinal-env-viewer-plugin-documentation-service");
 const Constants_1 = require("../Constants");
 function updateTicketAttributes(ticketNode, 
@@ -53,7 +53,6 @@ attrToSet) {
     }
     return spinal_env_viewer_plugin_documentation_service_1.attributeService.createOrUpdateAttrsAndCategories(ticketNode, Constants_1.TICKET_ATTRIBUTE_CATEGORY_NAME, res);
 }
-exports.updateTicketAttributes = updateTicketAttributes;
 /**
  * Sanatize the attributes to ensure all values are strings.
  * This function will flatten the attributes if they are objects.

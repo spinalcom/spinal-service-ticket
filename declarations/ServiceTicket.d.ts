@@ -6,8 +6,8 @@ import { IUserInfo } from './interfaces/IUserInfo';
 import type { SpinalLogTicketInterface, SpinalProcess, TicketInterface } from 'spinal-models-ticket';
 export declare class ServiceTicket {
     constructor();
-    createContext(contextName: string, steps?: ITicketStep[], contextSubType?: string): Promise<import("spinal-model-graph/declarations/Nodes/SpinalContext").default<any>>;
-    getContexts(name?: string): Promise<any[] | import("spinal-model-graph/declarations/Nodes/SpinalContext").default<any>>;
+    createContext(contextName: string, steps?: ITicketStep[], contextSubType?: string): Promise<import("spinal-model-graph").SpinalContext<any>>;
+    getContexts(name?: string): Promise<any[] | import("spinal-model-graph").SpinalContext<any>>;
     updateContexts(contextId: string, newInfo: {
         name: string;
     }): Promise<void>;
