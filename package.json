@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "rm -rf dist && tsc",
-    "test": " nyc  mocha $NODE_DEBUG_OPTION --recursive tests"
+    "test": "node --test tests/*.test.js"
   },
   "types": "declarations/index.d.ts",
   "dependencies": {
