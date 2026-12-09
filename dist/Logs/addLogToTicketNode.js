@@ -22,35 +22,23 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.addLogToTicketNode = void 0;
+exports.addLogToTicketNode = addLogToTicketNode;
 const Constants_1 = require("../Constants");
 const createTicketLog_1 = require("./createTicketLog");
-function addLogToTicketNode(ticketNode, event, userInfo = {}, fromId, toId) {
-    return __awaiter(this, void 0, void 0, function* () {
-        let info = {
-            ticketId: ticketNode.info.id.get(),
-            event: event,
-            action: Constants_1.EVENTS_TO_LOG[event],
-            user: userInfo,
-            steps: [],
-        };
-        if (fromId)
-            info.steps.push(fromId);
-        if (toId)
-            info.steps.push(toId);
-        const logId = (0, createTicketLog_1.createTicketLog)(info);
-        return ticketNode.addChild(logId, Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_TYPE);
-    });
+async function addLogToTicketNode(ticketNode, event, userInfo = {}, fromId, toId) {
+    let info = {
+        ticketId: ticketNode.info.id.get(),
+        event: event,
+        action: Constants_1.EVENTS_TO_LOG[event],
+        user: userInfo,
+        steps: [],
+    };
+    if (fromId)
+        info.steps.push(fromId);
+    if (toId)
+        info.steps.push(toId);
+    const logId = (0, createTicketLog_1.createTicketLog)(info);
+    return ticketNode.addChild(logId, Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_TYPE);
 }
-exports.addLogToTicketNode = addLogToTicketNode;
 //# sourceMappingURL=addLogToTicketNode.js.map

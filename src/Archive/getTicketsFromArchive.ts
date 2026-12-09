@@ -23,7 +23,7 @@
  */
 
 import type { SpinalNode } from 'spinal-model-graph';
-import * as moment from 'moment';
+import moment = require('moment');
 import { _getAchivePartsFromArchive } from './_getAchivePartsFromArchive';
 import { _getArchive } from './_getArchive';
 import {

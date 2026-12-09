@@ -22,28 +22,16 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.insertStepNode = void 0;
+exports.insertStepNode = insertStepNode;
 const _initializeStepNode_1 = require("./_initializeStepNode");
 const getSuperiorsStepNodes_1 = require("./getSuperiorsStepNodes");
-function insertStepNode(contextNodeTicket, processNode, stepInfo) {
-    return __awaiter(this, void 0, void 0, function* () {
-        const steps = yield (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)(contextNodeTicket, processNode, stepInfo.order, true);
-        const stepNode = yield (0, _initializeStepNode_1._initializeStepNode)(stepInfo.name, stepInfo.color, stepInfo.order, processNode, contextNodeTicket);
-        for (const step of steps) {
-            step.info.order.set(step.info.order.get() + 1);
-        }
-        return stepNode;
-    });
+async function insertStepNode(contextNodeTicket, processNode, stepInfo) {
+    const steps = await (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)(contextNodeTicket, processNode, stepInfo.order, true);
+    const stepNode = await (0, _initializeStepNode_1._initializeStepNode)(stepInfo.name, stepInfo.color, stepInfo.order, processNode, contextNodeTicket);
+    for (const step of steps) {
+        step.info.order.set(step.info.order.get() + 1);
+    }
+    return stepNode;
 }
-exports.insertStepNode = insertStepNode;
 //# sourceMappingURL=insertStepNode.js.map

@@ -22,41 +22,29 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.createStepToProcess = void 0;
+exports.createStepToProcess = createStepToProcess;
 const getStepNodesFromProcess_1 = require("./getStepNodesFromProcess");
 const insertStepNode_1 = require("./insertStepNode");
 const _initializeStepNode_1 = require("./_initializeStepNode");
-function createStepToProcess(processNode, contextNodeTicket, name, color, order) {
-    return __awaiter(this, void 0, void 0, function* () {
-        const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
-        const max = Math.max(...steps.map((el) => el.info.order.get()));
-        if (max === -Infinity) {
-            order = 0;
-        }
-        else if (!order || max - order > 1) {
-            order = max + 1;
-        }
-        if (order >= 0 && order <= max) {
-            return (0, insertStepNode_1.insertStepNode)(contextNodeTicket, processNode, {
-                name,
-                color,
-                order,
-            });
-        }
-        else {
-            return (0, _initializeStepNode_1._initializeStepNode)(name, color, order, processNode, contextNodeTicket);
-        }
-    });
+async function createStepToProcess(processNode, contextNodeTicket, name, color, order) {
+    const steps = await (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+    const max = Math.max(...steps.map((el) => el.info.order.get()));
+    if (max === -Infinity) {
+        order = 0;
+    }
+    else if (!order || max - order > 1) {
+        order = max + 1;
+    }
+    if (order >= 0 && order <= max) {
+        return (0, insertStepNode_1.insertStepNode)(contextNodeTicket, processNode, {
+            name,
+            color,
+            order,
+        });
+    }
+    else {
+        return (0, _initializeStepNode_1._initializeStepNode)(name, color, order, processNode, contextNodeTicket);
+    }
 }
-exports.createStepToProcess = createStepToProcess;
 //# sourceMappingURL=createStepToProcess.js.map

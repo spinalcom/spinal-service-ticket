@@ -23,9 +23,8 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getAllTicketProcess = void 0;
+exports.getAllTicketProcess = getAllTicketProcess;
 function getAllTicketProcess(contextNodeTicket) {
     return contextNodeTicket.getChildrenInContext(contextNodeTicket);
 }
-exports.getAllTicketProcess = getAllTicketProcess;
 //# sourceMappingURL=getAllTicketProcess.js.map

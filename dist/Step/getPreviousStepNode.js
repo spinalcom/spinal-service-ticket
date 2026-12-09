@@ -22,27 +22,15 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getPreviousStepNode = void 0;
-const getStepNodesFromProcess_1 = require("./getStepNodesFromProcess");
-function getPreviousStepNode(processNode, stepNode, contextNodeTicket) {
-    var _a, _b;
-    return __awaiter(this, void 0, void 0, function* () {
-        if (stepNode && ((_b = (_a = stepNode === null || stepNode === void 0 ? void 0 : stepNode.info) === null || _a === void 0 ? void 0 : _a.order) === null || _b === void 0 ? void 0 : _b.get()) > 0) {
-            const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
-            const previousStepOrder = parseInt(stepNode.info.order.get()) - 1;
-            return steps.find((el) => el.info.order.get() == previousStepOrder);
-        }
-    });
-}
 exports.getPreviousStepNode = getPreviousStepNode;
+const getStepNodesFromProcess_1 = require("./getStepNodesFromProcess");
+async function getPreviousStepNode(processNode, stepNode, contextNodeTicket) {
+    var _a, _b;
+    if (stepNode && ((_b = (_a = stepNode === null || stepNode === void 0 ? void 0 : stepNode.info) === null || _a === void 0 ? void 0 : _a.order) === null || _b === void 0 ? void 0 : _b.get()) > 0) {
+        const steps = await (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        const previousStepOrder = parseInt(stepNode.info.order.get()) - 1;
+        return steps.find((el) => el.info.order.get() == previousStepOrder);
+    }
+}
 //# sourceMappingURL=getPreviousStepNode.js.map

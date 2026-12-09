@@ -22,15 +22,6 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ServiceTicket = void 0;
 const GraphService_1 = require("./GraphService");
@@ -81,189 +72,137 @@ class ServiceTicket {
     createContext(contextName, steps = new Array(), contextSubType = 'Ticket') {
         return (0, createTicketContext_1.createTicketContext)(contextName, steps, contextSubType);
     }
-    getContexts(name) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const contexts = yield (0, getTicketContexts_1.getTicketContexts)(name);
-            return Array.isArray(contexts)
-                ? contexts.map((el) => el.info.get())
-                : contexts;
-        });
+    async getContexts(name) {
+        const contexts = await (0, getTicketContexts_1.getTicketContexts)(name);
+        return Array.isArray(contexts)
+            ? contexts.map((el) => el.info.get())
+            : contexts;
     }
-    updateContexts(contextId, newInfo) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const contextNode = (0, GraphService_1.graphServiceGetRealNode)(contextId);
-            return (0, updateTicketContexts_1.updateTicketContexts)(contextNode, newInfo);
-        });
+    async updateContexts(contextId, newInfo) {
+        const contextNode = (0, GraphService_1.graphServiceGetRealNode)(contextId);
+        return (0, updateTicketContexts_1.updateTicketContexts)(contextNode, newInfo);
     }
     //////////////////////////////////////////////////////////
     //                      PROCESS                         //
     //////////////////////////////////////////////////////////
-    createProcess(process, contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const res = yield (0, createTicketProcess_1.createTicketProcess)(process, (0, GraphService_1.graphServiceGetRealNode)(contextId));
-            (0, GraphService_1.graphServiceAddNode)(res);
-            return res.info.id.get();
-        });
+    async createProcess(process, contextId) {
+        const res = await (0, createTicketProcess_1.createTicketProcess)(process, (0, GraphService_1.graphServiceGetRealNode)(contextId));
+        (0, GraphService_1.graphServiceAddNode)(res);
+        return res.info.id.get();
     }
-    getAllProcess(contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const res = yield (0, getAllTicketProcess_1.getAllTicketProcess)((0, GraphService_1.graphServiceGetRealNode)(contextId));
-            return res.map((node) => (0, GraphService_1.graphServiceGetRef)(node));
-        });
+    async getAllProcess(contextId) {
+        const res = await (0, getAllTicketProcess_1.getAllTicketProcess)((0, GraphService_1.graphServiceGetRealNode)(contextId));
+        return res.map((node) => (0, GraphService_1.graphServiceGetRef)(node));
     }
     //////////////////////////////////////////////////////////
     //                      STEPS                           //
     //////////////////////////////////////////////////////////
-    addStep(processId, contextId, name, color, order) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const res = yield (0, createStepToProcess_1.createStepToProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), name, color, order);
-            (0, GraphService_1.graphServiceAddNode)(res);
-            return res.info.id.get();
+    async addStep(processId, contextId, name, color, order) {
+        const res = await (0, createStepToProcess_1.createStepToProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), name, color, order);
+        (0, GraphService_1.graphServiceAddNode)(res);
+        return res.info.id.get();
+    }
+    async removeStep(processId, contextId, stepId) {
+        const res = await (0, removeStepFromProcess_1.removeStepFromProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(stepId));
+        (0, GraphService_1.graphServiceAddNode)(res);
+        return res.info.id.get();
+    }
+    async addStepById(stepId, processId, contextId) {
+        return (0, addStepNodeToProcess_1.addStepNodeToProcess)((0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+    }
+    async getStepsFromProcess(processId, contextId) {
+        const data = await (0, getStepNodesFromProcess_1.getStepNodesFromProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+        return data.map((step) => {
+            return (0, GraphService_1.graphServiceGetRef)(step);
         });
     }
-    removeStep(processId, contextId, stepId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const res = yield (0, removeStepFromProcess_1.removeStepFromProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(stepId));
-            (0, GraphService_1.graphServiceAddNode)(res);
-            return res.info.id.get();
-        });
+    async getFirstStep(processId, contextId) {
+        const step = await (0, getFirstStepNode_1.getFirstStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+        (0, GraphService_1.graphServiceAddNode)(step);
+        return step.info.id.get();
     }
-    addStepById(stepId, processId, contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            return (0, addStepNodeToProcess_1.addStepNodeToProcess)((0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
-        });
+    async getNextStep(processId, stepId, contextId) {
+        const step = await (0, getNextStepNode_1.getNextStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+        if (step) {
+            return (0, GraphService_1.graphServiceGetRef)(step);
+        }
     }
-    getStepsFromProcess(processId, contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
-            return data.map((step) => {
-                return (0, GraphService_1.graphServiceGetRef)(step);
-            });
-        });
+    async getPreviousStep(processId, stepId, contextId) {
+        const step = await (0, getPreviousStepNode_1.getPreviousStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+        if (step) {
+            return (0, GraphService_1.graphServiceGetRef)(step);
+        }
     }
-    getFirstStep(processId, contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const step = yield (0, getFirstStepNode_1.getFirstStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
-            (0, GraphService_1.graphServiceAddNode)(step);
-            return step.info.id.get();
-        });
+    async getSuperiorsSteps(contextId, processId, stepOrder, equals = false) {
+        const steps = await (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepOrder, equals);
+        return steps.map((step) => (0, GraphService_1.graphServiceGetInfo)(step));
     }
-    getNextStep(processId, stepId, contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const step = yield (0, getNextStepNode_1.getNextStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
-            if (step) {
-                return (0, GraphService_1.graphServiceGetRef)(step);
-            }
-        });
+    async getInferiorsSteps(contextId, processId, stepOrder, equals = false) {
+        const steps = await (0, getInferiorsStepNodes_1.getInferiorsStepNodes)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepOrder, equals);
+        return steps.map((step) => (0, GraphService_1.graphServiceGetInfo)(step));
     }
-    getPreviousStep(processId, stepId, contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const step = yield (0, getPreviousStepNode_1.getPreviousStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
-            if (step) {
-                return (0, GraphService_1.graphServiceGetRef)(step);
-            }
-        });
-    }
-    getSuperiorsSteps(contextId, processId, stepOrder, equals = false) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const steps = yield (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepOrder, equals);
-            return steps.map((step) => (0, GraphService_1.graphServiceGetInfo)(step));
-        });
-    }
-    getInferiorsSteps(contextId, processId, stepOrder, equals = false) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const steps = yield (0, getInferiorsStepNodes_1.getInferiorsStepNodes)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepOrder, equals);
-            return steps.map((step) => (0, GraphService_1.graphServiceGetInfo)(step));
-        });
-    }
-    insertStep(contextId, processId, stepInfo) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const stepNode = yield (0, insertStepNode_1.insertStepNode)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepInfo);
-            (0, GraphService_1.graphServiceAddNode)(stepNode);
-            return stepNode.info.id.get();
-        });
+    async insertStep(contextId, processId, stepInfo) {
+        const stepNode = await (0, insertStepNode_1.insertStepNode)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepInfo);
+        (0, GraphService_1.graphServiceAddNode)(stepNode);
+        return stepNode.info.id.get();
     }
     //////////////////////////////////////////////////////////
     //                      TICKETS                         //
     //////////////////////////////////////////////////////////
-    addTicket(ticketInfo, processId, contextId, nodeId, ticketType = 'Ticket') {
-        return __awaiter(this, void 0, void 0, function* () {
-            const ticketNode = yield (0, addTicket_1.addTicket)(ticketInfo, (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(nodeId), ticketType);
-            (0, GraphService_1.graphServiceAddNode)(ticketNode);
-            return ticketNode.info.id.get();
+    async addTicket(ticketInfo, processId, contextId, nodeId, ticketType = 'Ticket') {
+        const ticketNode = await (0, addTicket_1.addTicket)(ticketInfo, (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(nodeId), ticketType);
+        (0, GraphService_1.graphServiceAddNode)(ticketNode);
+        return ticketNode.info.id.get();
+    }
+    async getTicketsFromNode(nodeId) {
+        const data = await (0, getTicketsFromNode_1.getTicketsFromNode)((0, GraphService_1.graphServiceGetRealNode)(nodeId));
+        return data.map((ticket) => {
+            return (0, GraphService_1.graphServiceGetInfo)(ticket);
         });
     }
-    getTicketsFromNode(nodeId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, getTicketsFromNode_1.getTicketsFromNode)((0, GraphService_1.graphServiceGetRealNode)(nodeId));
-            return data.map((ticket) => {
-                return (0, GraphService_1.graphServiceGetInfo)(ticket);
-            });
-        });
+    async getAlarmsFromNode(nodeId) {
+        const data = await (0, getAlarmsFromNode_1.getAlarmsFromNode)((0, GraphService_1.graphServiceGetRealNode)(nodeId));
+        return data.map((alarm) => (0, GraphService_1.graphServiceGetInfo)(alarm));
     }
-    getAlarmsFromNode(nodeId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, getAlarmsFromNode_1.getAlarmsFromNode)((0, GraphService_1.graphServiceGetRealNode)(nodeId));
-            return data.map((alarm) => (0, GraphService_1.graphServiceGetInfo)(alarm));
-        });
+    async getTicketsFromStep(stepId) {
+        const data = await (0, getTicketsFromStep_1.getTicketsFromStep)((0, GraphService_1.graphServiceGetRealNode)(stepId));
+        return data.map((ticket) => (0, GraphService_1.graphServiceGetRef)(ticket));
     }
-    getTicketsFromStep(stepId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, getTicketsFromStep_1.getTicketsFromStep)((0, GraphService_1.graphServiceGetRealNode)(stepId));
-            return data.map((ticket) => (0, GraphService_1.graphServiceGetRef)(ticket));
-        });
+    async getTicketProcess(ticketId) {
+        const data = await (0, getProcessFromTicket_1.getProcessFromTicket)((0, GraphService_1.graphServiceGetRealNode)(ticketId));
+        (0, GraphService_1.graphServiceAddNode)(data);
+        return data;
     }
-    getTicketProcess(ticketId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, getProcessFromTicket_1.getProcessFromTicket)((0, GraphService_1.graphServiceGetRealNode)(ticketId));
-            (0, GraphService_1.graphServiceAddNode)(data);
-            return data;
-        });
+    async moveTicket(ticketId, stepFromId, stepToId, contextId) {
+        return (0, moveTicketNode_1.moveTicketNode)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(stepFromId), (0, GraphService_1.graphServiceGetRealNode)(stepToId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
     }
-    moveTicket(ticketId, stepFromId, stepToId, contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            return (0, moveTicketNode_1.moveTicketNode)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(stepFromId), (0, GraphService_1.graphServiceGetRealNode)(stepToId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
-        });
+    async moveTicketToStep(ticketId, stepFromId, stepToId, contextId) {
+        return (0, moveTicketToStep_1.moveTicketToStep)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(stepFromId), (0, GraphService_1.graphServiceGetRealNode)(stepToId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
     }
-    moveTicketToStep(ticketId, stepFromId, stepToId, contextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            return (0, moveTicketToStep_1.moveTicketToStep)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(stepFromId), (0, GraphService_1.graphServiceGetRealNode)(stepToId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
-        });
+    async moveTicketToNextStep(contextId, processId, ticketId, userInfo = {}) {
+        const data = await (0, moveTicketToNextStep_1.moveTicketToNextStep)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
+        return (0, GraphService_1.graphServiceGetInfo)(data);
     }
-    moveTicketToNextStep(contextId, processId, ticketId, userInfo = {}) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, moveTicketToNextStep_1.moveTicketToNextStep)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
-            return (0, GraphService_1.graphServiceGetInfo)(data);
-        });
+    async moveTicketToPreviousStep(contextId, processId, ticketId, userInfo = {}) {
+        const data = await (0, moveTicketToPreviousStep_1.moveTicketToPreviousStep)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
+        return (0, GraphService_1.graphServiceGetInfo)(data);
     }
-    moveTicketToPreviousStep(contextId, processId, ticketId, userInfo = {}) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, moveTicketToPreviousStep_1.moveTicketToPreviousStep)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
-            return (0, GraphService_1.graphServiceGetInfo)(data);
-        });
+    async ArchiveTickets(contextId, processId, ticketId, userInfo = {}) {
+        const data = await (0, archiveTickets_1.archiveTickets)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
+        return (0, GraphService_1.graphServiceGetInfo)(data);
     }
-    ArchiveTickets(contextId, processId, ticketId, userInfo = {}) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, archiveTickets_1.archiveTickets)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
-            return (0, GraphService_1.graphServiceGetInfo)(data);
-        });
-    }
-    unarchiveTicket(contextId, processId, ticketId, userInfo = {}) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, unarchiveTicket_1.unarchiveTicket)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
-            return (0, GraphService_1.graphServiceGetInfo)(data);
-        });
+    async unarchiveTicket(contextId, processId, ticketId, userInfo = {}) {
+        const data = await (0, unarchiveTicket_1.unarchiveTicket)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
+        return (0, GraphService_1.graphServiceGetInfo)(data);
     }
     unlinkTicketToProcess(ticketId) { }
     getTicketContextId(ticketId) {
         return (0, getTicketContextId_1.getTicketContextId)((0, GraphService_1.graphServiceGetRealNode)(ticketId));
     }
-    changeTicketProcess(ticketId, newProcessId, newContextId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, changeTicketProcess_1.changeTicketProcess)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(newProcessId), (0, GraphService_1.graphServiceGetRealNode)(newContextId));
-            (0, GraphService_1.graphServiceAddNode)(data);
-            return data.info.id.get();
-        });
+    async changeTicketProcess(ticketId, newProcessId, newContextId) {
+        const data = await (0, changeTicketProcess_1.changeTicketProcess)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(newProcessId), (0, GraphService_1.graphServiceGetRealNode)(newContextId));
+        (0, GraphService_1.graphServiceAddNode)(data);
+        return data.info.id.get();
     }
     /**
      * Changes the target node of a ticket element.
@@ -273,83 +212,67 @@ class ServiceTicket {
      * @return {*}
      * @memberof ServiceTicket
      */
-    changeTicketElementNode(ticketId, newElementId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, changeTicketNodeTarget_1.changeTicketNodeTarget)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(newElementId));
-            (0, GraphService_1.graphServiceAddNode)(data);
-            return data.info.id.get();
-        });
+    async changeTicketElementNode(ticketId, newElementId) {
+        const data = await (0, changeTicketNodeTarget_1.changeTicketNodeTarget)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(newElementId));
+        (0, GraphService_1.graphServiceAddNode)(data);
+        return data.info.id.get();
     }
     //////////////////////////////////////////////////////////
     //                      LOGS                            //
     //////////////////////////////////////////////////////////
-    addLogToTicket(ticketId, event, userInfo = {}, fromId, toId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            try {
-                const data = yield (0, addLogToTicketNode_1.addLogToTicketNode)((0, GraphService_1.graphServiceGetRealNode)(ticketId), event, userInfo, fromId, toId);
-                (0, GraphService_1.graphServiceAddNode)(data);
-                return true;
-            }
-            catch (error) {
-                return false;
-            }
-        });
+    async addLogToTicket(ticketId, event, userInfo = {}, fromId, toId) {
+        try {
+            const data = await (0, addLogToTicketNode_1.addLogToTicketNode)((0, GraphService_1.graphServiceGetRealNode)(ticketId), event, userInfo, fromId, toId);
+            (0, GraphService_1.graphServiceAddNode)(data);
+            return true;
+        }
+        catch (error) {
+            return false;
+        }
     }
     createLog(info) {
         const data = (0, createTicketLog_1.createTicketLog)(info);
         (0, GraphService_1.graphServiceAddNode)(data);
         return data.info.id.get();
     }
-    getLogs(ticketId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            return (0, getTicketLogs_1.getTicketLogs)((0, GraphService_1.graphServiceGetRealNode)(ticketId));
-        });
+    async getLogs(ticketId) {
+        return (0, getTicketLogs_1.getTicketLogs)((0, GraphService_1.graphServiceGetRealNode)(ticketId));
     }
     //////////////////////////////////////////////////////////
     //                      COMMON INCIDENT                 //
     //////////////////////////////////////////////////////////
-    addCommonIncident(processId, sentence) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, addCommonIncident_1.addCommonIncident)((0, GraphService_1.graphServiceGetRealNode)(processId), sentence);
-            (0, GraphService_1.graphServiceAddNode)(data);
-            return data.info.id.get();
-        });
+    async addCommonIncident(processId, sentence) {
+        const data = await (0, addCommonIncident_1.addCommonIncident)((0, GraphService_1.graphServiceGetRealNode)(processId), sentence);
+        (0, GraphService_1.graphServiceAddNode)(data);
+        return data.info.id.get();
     }
-    getCommonIncident(processId) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const data = yield (0, getCommonIncident_1.getCommonIncident)((0, GraphService_1.graphServiceGetRealNode)(processId));
-            return data.map((incident) => {
-                return (0, GraphService_1.graphServiceGetInfo)(incident);
-            });
+    async getCommonIncident(processId) {
+        const data = await (0, getCommonIncident_1.getCommonIncident)((0, GraphService_1.graphServiceGetRealNode)(processId));
+        return data.map((incident) => {
+            return (0, GraphService_1.graphServiceGetInfo)(incident);
         });
     }
     //////////////////////////////////////////////////////////////////////////////////////////////////
     //                                              ARCHIVE                                         //
     //////////////////////////////////////////////////////////////////////////////////////////////////
-    getTicketsFromArchive(processOrSpatialNode, begin, end) {
-        return __awaiter(this, void 0, void 0, function* () {
-            processOrSpatialNode =
-                typeof processOrSpatialNode === 'string'
-                    ? (0, GraphService_1.graphServiceGetRealNode)(processOrSpatialNode)
-                    : processOrSpatialNode;
-            return (0, getTicketsFromArchive_1.getTicketsFromArchive)(processOrSpatialNode, begin, end);
-        });
+    async getTicketsFromArchive(processOrSpatialNode, begin, end) {
+        processOrSpatialNode =
+            typeof processOrSpatialNode === 'string'
+                ? (0, GraphService_1.graphServiceGetRealNode)(processOrSpatialNode)
+                : processOrSpatialNode;
+        return (0, getTicketsFromArchive_1.getTicketsFromArchive)(processOrSpatialNode, begin, end);
     }
-    deleteTicketFromArchive(processOrSpatialNode, begin, end) {
-        return __awaiter(this, void 0, void 0, function* () {
-            processOrSpatialNode =
-                typeof processOrSpatialNode === 'string'
-                    ? (0, GraphService_1.graphServiceGetRealNode)(processOrSpatialNode)
-                    : processOrSpatialNode;
-            if (!processOrSpatialNode)
-                throw new Error("deleteTicketFromArchive process or spatial node ID given don't exist in graph service.");
-            return (0, deleteTicketFromArchive_1.deleteTicketFromArchive)(processOrSpatialNode, begin, end);
-        });
+    async deleteTicketFromArchive(processOrSpatialNode, begin, end) {
+        processOrSpatialNode =
+            typeof processOrSpatialNode === 'string'
+                ? (0, GraphService_1.graphServiceGetRealNode)(processOrSpatialNode)
+                : processOrSpatialNode;
+        if (!processOrSpatialNode)
+            throw new Error("deleteTicketFromArchive process or spatial node ID given don't exist in graph service.");
+        return (0, deleteTicketFromArchive_1.deleteTicketFromArchive)(processOrSpatialNode, begin, end);
     }
-    updateArchivePartData(archivePart, archiveTicketNode, timeStampAttr) {
-        return __awaiter(this, void 0, void 0, function* () {
-            return (0, updateArchivePartData_1.updateArchivePartData)(archivePart, archiveTicketNode, timeStampAttr);
-        });
+    async updateArchivePartData(archivePart, archiveTicketNode, timeStampAttr) {
+        return (0, updateArchivePartData_1.updateArchivePartData)(archivePart, archiveTicketNode, timeStampAttr);
     }
     archiveTicketFromProcess(ticketNode, processNode, date, maxArchiveSize = 200) {
         ticketNode =

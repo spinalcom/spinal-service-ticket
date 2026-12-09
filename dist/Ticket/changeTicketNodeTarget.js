@@ -22,17 +22,8 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.changeTicketNodeTarget = void 0;
+exports.changeTicketNodeTarget = changeTicketNodeTarget;
 const Constants_1 = require("../Constants");
 /**
  * Changes the target node of a ticket element.
@@ -42,17 +33,14 @@ const Constants_1 = require("../Constants");
  * @param {SpinalNode} targetNode
  * @return {*} the ticket node
  */
-function changeTicketNodeTarget(ticketNode, targetNode) {
-    return __awaiter(this, void 0, void 0, function* () {
-        const parents = yield ticketNode.getParents(Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME);
-        const filteredParents = parents.filter((parent) => parent.info.type.get() !== Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE);
-        const promises = filteredParents.map((parent) => {
-            return parent.removeChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-        });
-        yield Promise.all(promises);
-        targetNode.addChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-        return ticketNode;
+async function changeTicketNodeTarget(ticketNode, targetNode) {
+    const parents = await ticketNode.getParents(Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME);
+    const filteredParents = parents.filter((parent) => parent.info.type.get() !== Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE);
+    const promises = filteredParents.map((parent) => {
+        return parent.removeChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
     });
+    await Promise.all(promises);
+    targetNode.addChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
+    return ticketNode;
 }
-exports.changeTicketNodeTarget = changeTicketNodeTarget;
 //# sourceMappingURL=changeTicketNodeTarget.js.map
